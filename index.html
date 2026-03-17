@@ -1,59 +1,1286 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="styles.css">
-    <title>Portafolio de Trabajo</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emiliano Miranda | Portafolio</title>
+  <meta name="description" content="Portafolio personal de Emiliano Miranda Morrone, estudiante de Diseño de Medios Interactivos en la Universidad San Francisco de Quito." />
+  <style>
+    :root {
+      --bg: #f6f2eb;
+      --bg-soft: #eee8df;
+      --card: rgba(255,255,255,0.72);
+      --card-strong: rgba(255,255,255,0.9);
+      --text: #272522;
+      --muted: #6b655d;
+      --line: rgba(39, 37, 34, 0.1);
+      --accent: #b7a58d;
+      --accent-dark: #8f7d67;
+      --accent-light: #d9cdbc;
+      --shadow: 0 20px 50px rgba(65, 55, 45, 0.12);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 18px;
+      --max-width: 1200px;
+      --transition: 280ms ease;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 10% 20%, rgba(217, 205, 188, 0.55), transparent 24%),
+        radial-gradient(circle at 85% 15%, rgba(183, 165, 141, 0.15), transparent 20%),
+        radial-gradient(circle at 85% 70%, rgba(207, 197, 184, 0.35), transparent 28%),
+        linear-gradient(180deg, #faf7f2 0%, #f3eee6 100%);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+
+    .cursor-glow {
+      position: fixed;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      pointer-events: none;
+      background: radial-gradient(circle, rgba(255,255,255,0.45), transparent 62%);
+      transform: translate(-50%, -50%);
+      z-index: 0;
+      filter: blur(18px);
+      opacity: .9;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+    }
+
+    .container {
+      width: min(var(--max-width), calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .blur-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(40px);
+      opacity: 0.55;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .blob-1 {
+      width: 300px;
+      height: 300px;
+      background: rgba(202, 190, 173, 0.45);
+      top: 120px;
+      right: -80px;
+      animation: floatBlob 9s ease-in-out infinite;
+    }
+
+    .blob-2 {
+      width: 260px;
+      height: 260px;
+      background: rgba(255, 255, 255, 0.55);
+      top: 900px;
+      left: -100px;
+      animation: floatBlob 12s ease-in-out infinite reverse;
+    }
+
+    @keyframes floatBlob {
+      0%, 100% { transform: translateY(0) translateX(0); }
+      50% { transform: translateY(-18px) translateX(14px); }
+    }
+
+    .nav {
+      position: sticky;
+      top: 14px;
+      z-index: 30;
+      padding-top: 18px;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 14px 18px;
+      background: rgba(255,255,255,0.68);
+      border: 1px solid rgba(255,255,255,0.8);
+      box-shadow: var(--shadow);
+      border-radius: 999px;
+      backdrop-filter: blur(14px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent-light), #fff);
+      border: 1px solid var(--line);
+      font-size: 0.95rem;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.8);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a,
+    .nav-links button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 10px 14px;
+      border-radius: 999px;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .nav-links a:hover,
+    .nav-links button:hover,
+    .nav-links a.active {
+      background: rgba(183, 165, 141, 0.16);
+      color: var(--text);
+    }
+
+    section {
+      padding: 88px 0;
+      position: relative;
+    }
+
+    .hero {
+      min-height: calc(100vh - 110px);
+      display: flex;
+      align-items: center;
+      padding-top: 40px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.65);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      margin-bottom: 18px;
+      backdrop-filter: blur(12px);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 5vw, 5.6rem);
+      line-height: 0.95;
+      margin: 0 0 18px;
+      letter-spacing: -0.05em;
+    }
+
+    .hero h1 span { color: var(--accent-dark); }
+
+    .hero p {
+      font-size: 1.08rem;
+      line-height: 1.8;
+      color: var(--muted);
+      max-width: 670px;
+      margin: 0 0 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 20px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition), border-color var(--transition);
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: white;
+      box-shadow: 0 14px 30px rgba(143, 125, 103, 0.28);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.7);
+      border-color: var(--line);
+      color: var(--text);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .stat {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.85);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.8rem;
+      margin-bottom: 6px;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .hero-visual {
+      position: relative;
+    }
+
+    .portrait-card {
+      position: relative;
+      padding: 18px;
+      border-radius: 34px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.8), rgba(244,239,232,0.72));
+      border: 1px solid rgba(255,255,255,0.9);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+      overflow: hidden;
+    }
+
+    .portrait-main {
+      aspect-ratio: 0.9 / 1.1;
+      border-radius: 28px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .portrait-main img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.03);
+    }
+
+    .floating-card {
+      position: absolute;
+      background: rgba(255,255,255,0.78);
+      border: 1px solid rgba(255,255,255,0.9);
+      box-shadow: var(--shadow);
+      border-radius: 22px;
+      padding: 14px 16px;
+      backdrop-filter: blur(14px);
+      max-width: 220px;
+      animation: drift 6s ease-in-out infinite;
+    }
+
+    .floating-card small {
+      display: block;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.5;
+    }
+
+    .card-a { top: 24px; left: -30px; }
+    .card-b { right: -28px; bottom: 36px; animation-delay: -2s; }
+
+    @keyframes drift {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      margin: 0;
+      letter-spacing: -0.04em;
+    }
+
+    .section-title p {
+      color: var(--muted);
+      margin: 0;
+      max-width: 650px;
+      line-height: 1.8;
+    }
+
+    .about-grid,
+    .skills-grid,
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.85);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .panel::after {
+      content: "";
+      position: absolute;
+      inset: auto -30px -40px auto;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(183,165,141,0.16), transparent 65%);
+    }
+
+    .panel h3 {
+      margin-top: 0;
+      margin-bottom: 14px;
+      font-size: 1.25rem;
+    }
+
+    .panel p,
+    .panel li {
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .pill-list,
+    .skills-list,
+    .interest-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .pill,
+    .skill-pill,
+    .interest-pill {
+      padding: 11px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.72);
+      border: 1px solid var(--line);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.8);
+    }
+
+    .timeline {
+      display: grid;
+      gap: 14px;
+    }
+
+    .timeline-item {
+      padding: 18px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.58);
+      border: 1px solid var(--line);
+    }
+
+    .timeline-item strong {
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .projects-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .filter-btn {
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.72);
+      color: var(--muted);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: rgba(183,165,141,0.2);
+      color: var(--text);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .project-card {
+      position: relative;
+      border-radius: 28px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.85);
+      background: var(--card-strong);
+      box-shadow: var(--shadow);
+      transform: translateY(0);
+      transition: transform var(--transition), box-shadow var(--transition), opacity var(--transition);
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 26px 60px rgba(65,55,45,0.16);
+    }
+
+    .project-card.hidden {
+      opacity: 0.15;
+      pointer-events: none;
+      transform: scale(0.98);
+    }
+
+    .project-image {
+      position: relative;
+      height: 260px;
+      overflow: hidden;
+    }
+
+    .project-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 500ms ease;
+    }
+
+    .project-card:hover .project-image img {
+      transform: scale(1.08);
+    }
+
+    .project-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 20%, rgba(39,37,34,0.68) 100%);
+    }
+
+    .project-content {
+      padding: 20px;
+    }
+
+    .project-tag {
+      display: inline-flex;
+      margin-bottom: 10px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      background: rgba(183,165,141,0.16);
+      color: var(--accent-dark);
+    }
+
+    .project-content h3 {
+      margin: 0 0 10px;
+      font-size: 1.2rem;
+    }
+
+    .project-content p {
+      margin: 0 0 16px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .project-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .mini-btn {
+      padding: 10px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.76);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .mini-btn:hover {
+      background: rgba(183,165,141,0.18);
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .gallery figure {
+      margin: 0;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.9);
+      box-shadow: var(--shadow);
+      background: white;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+    }
+
+    .gallery figcaption {
+      padding: 14px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .skill-track {
+      display: grid;
+      gap: 16px;
+    }
+
+    .skill-row {
+      display: grid;
+      gap: 8px;
+    }
+
+    .skill-row div {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .skill-bar {
+      height: 12px;
+      background: rgba(39,37,34,0.06);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .skill-fill {
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, var(--accent-light), var(--accent-dark));
+      border-radius: 999px;
+      transition: width 1.2s cubic-bezier(.22,1,.36,1);
+    }
+
+    .contact-card {
+      display: grid;
+      gap: 16px;
+    }
+
+    .contact-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.62);
+      border: 1px solid var(--line);
+    }
+
+    .contact-item span { color: var(--muted); }
+
+    footer {
+      padding: 30px 0 60px;
+      color: var(--muted);
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(39,37,34,0.5);
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+      z-index: 80;
+      backdrop-filter: blur(10px);
+    }
+
+    .modal.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-card {
+      width: min(860px, 100%);
+      background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(244,239,232,0.94));
+      border: 1px solid rgba(255,255,255,0.95);
+      border-radius: 30px;
+      box-shadow: 0 40px 100px rgba(0,0,0,0.18);
+      overflow: hidden;
+    }
+
+    .modal-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .modal-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      min-height: 320px;
+    }
+
+    .modal-body {
+      padding: 28px;
+    }
+
+    .modal-body h3 {
+      margin-top: 0;
+      font-size: 1.8rem;
+    }
+
+    .modal-body p {
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      border: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.92);
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 800ms ease, transform 800ms ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1100px) {
+      .hero-grid,
+      .projects-grid,
+      .gallery,
+      .about-grid,
+      .skills-grid,
+      .contact-grid,
+      .modal-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .projects-grid { grid-template-columns: 1fr 1fr; }
+      .gallery { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 820px) {
+      .nav-inner {
+        border-radius: 26px;
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .hero,
+      section { padding: 72px 0; }
+
+      .hero-grid,
+      .about-grid,
+      .skills-grid,
+      .contact-grid,
+      .projects-grid,
+      .modal-grid,
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-stats { grid-template-columns: 1fr; }
+      .card-a, .card-b { position: static; margin-top: 14px; }
+      .hero-visual { display: grid; gap: 14px; }
+      .section-title { align-items: start; flex-direction: column; }
+    }
+
+    @media (max-width: 560px) {
+      .container { width: min(var(--max-width), calc(100% - 24px)); }
+      .panel, .project-content, .modal-body { padding: 20px; }
+      .hero h1 { font-size: 2.7rem; }
+      .portrait-card { padding: 12px; }
+      .gallery img { height: 200px; }
+    }
+  </style>
 </head>
 <body>
-    <header>
-        <h1>PORTFOLIO DE TRABAJO</h1>
-        <h2>EMILIANO MIRANDA</h2>
+  <div class="cursor-glow" id="cursorGlow"></div>
+  <div class="page">
+    <div class="blur-blob blob-1"></div>
+    <div class="blur-blob blob-2"></div>
+
+    <header class="nav container">
+      <div class="nav-inner">
+        <a href="#inicio" class="brand">
+          <div class="brand-badge">EM</div>
+          <div>
+            <div>Emiliano Miranda</div>
+            <small style="color: var(--muted); font-weight: 500;">Interactive Media Design</small>
+          </div>
+        </a>
+
+        <nav class="nav-links" id="navLinks">
+          <a href="#inicio" class="active">Inicio</a>
+          <a href="#sobre-mi">Sobre mí</a>
+          <a href="#proyectos">Proyectos</a>
+          <a href="#habilidades">Habilidades</a>
+          <a href="#contacto">Contacto</a>
+          <button id="scrollTopBtn" aria-label="Ir arriba">↑</button>
+        </nav>
+      </div>
     </header>
 
-    <section class="sobre-mi">
-        <h3>Sobre mí</h3>
-        <p>Soy Emiliano Miranda Morron, estudiante de Diseño de Medios Interactivos en la Universidad San Francisco de Quito. Me interesa el diseño digital, la creatividad y los entornos interactivos y el desarrollo de contenido creativo. Me caracterizo por tener una persona responsable, creativa y con ganas de aprender constantemente.</p>
-        <button class="info-button">Más información</button>
-    </section>
+    <main>
+      <section class="hero" id="inicio">
+        <div class="container hero-grid">
+          <div class="reveal">
+            <div class="eyebrow">Diseño • Tecnología • Comunicación</div>
+            <h1>Creo experiencias <span>visuales</span> e interactivas con identidad propia.</h1>
+            <p>
+              Soy <strong>Emiliano Miranda Morrone</strong>, tengo 19 años, nací en Ecuador y estudio
+              <strong>Diseño de Medios Interactivos</strong> en la Universidad San Francisco de Quito.
+              Me interesa explorar la relación entre tecnología, diseño y comunicación para construir
+              proyectos que conecten con las personas a través de lo visual, la narrativa y la interacción.
+            </p>
 
-    <section id="proyectos">
-        <h2>PROYECTOS</h2>
-        <div class="proyecto">
-            <h4>Portafolio de Dibujos</h4>
-            <!-- Imagen actualizada -->
-            <img src="portafoliodedibujos.png" alt="Portafolio de Dibujos">
-            <p>A lo largo de mi carrera debo aprender a ser un buen dibujante y a trazar las líneas correctamente.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#proyectos">Ver mis proyectos</a>
+              <a class="btn btn-secondary" href="#contacto">Contactarme</a>
+            </div>
+
+            <div class="hero-stats">
+              <div class="stat">
+                <strong data-count="19">0</strong>
+                <span>Años</span>
+              </div>
+              <div class="stat">
+                <strong data-count="3">0</strong>
+                <span>Áreas creativas destacadas</span>
+              </div>
+              <div class="stat">
+                <strong data-count="2028">0</strong>
+                <span>Graduación estimada</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual reveal">
+            <div class="portrait-card">
+              <div class="portrait-main">
+                <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=80" alt="Espacio creativo y digital para representar el portafolio de Emiliano" />
+              </div>
+            </div>
+            <div class="floating-card card-a">
+              <strong>Visión creativa</strong>
+              <small>Arte, narrativa e interacción en un mismo lenguaje visual.</small>
+            </div>
+            <div class="floating-card card-b">
+              <strong>Inspiración</strong>
+              <small>Fútbol, videojuegos, cine, música y cultura digital como motor creativo.</small>
+            </div>
+          </div>
         </div>
-        <div class="proyecto">
-            <h4>Videojuego 2D Neon</h4>
-            <!-- Imagen actualizada -->
-            <img src="neonrunner.png" alt="Runner">
-            <p>Diseñé el concepto visual y la interfaz de un videojuego estilo arcade donde el jugador debe esquivar obstáculos en un entorno futurista.</p>
+      </section>
+
+      <section id="sobre-mi">
+        <div class="container">
+          <div class="section-title reveal">
+            <div>
+              <div class="eyebrow">Perfil</div>
+              <h2>Sobre mí</h2>
+            </div>
+            <p>
+              Me gusta diseñar experiencias que mezclen estética, concepto y tecnología. Disfruto trabajar
+              en proyectos que tengan una intención clara, una narrativa visual sólida y una conexión real
+              con el público.
+            </p>
+          </div>
+
+          <div class="about-grid">
+            <article class="panel reveal">
+              <h3>Perfil profesional corto</h3>
+              <p>
+                Estudiante de Diseño de Medios Interactivos con interés en diseño digital, producción creativa
+                y experiencias visuales. Busco desarrollar proyectos innovadores donde la comunicación y la
+                tecnología se conviertan en una experiencia memorable.
+              </p>
+              <div class="pill-list" style="margin-top: 18px;">
+                <span class="pill">Diseño digital</span>
+                <span class="pill">Narrativa visual</span>
+                <span class="pill">Creatividad</span>
+                <span class="pill">Interacción</span>
+              </div>
+            </article>
+
+            <article class="panel reveal">
+              <h3>Formación y experiencia</h3>
+              <div class="timeline">
+                <div class="timeline-item">
+                  <strong>Universidad San Francisco de Quito</strong>
+                  <span>Diseño de Medios Interactivos · 2024 – 2028</span>
+                </div>
+                <div class="timeline-item">
+                  <strong>Colegio Terranova</strong>
+                  <span>Bachillerato · 2010 – 2024</span>
+                </div>
+                <div class="timeline-item">
+                  <strong>Experiencia laboral</strong>
+                  <span>Trabajo en veterinarias, eventos y bodas, con enfoque en atención, apoyo logístico y organización.</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="panel reveal">
+              <h3>Intereses</h3>
+              <div class="interest-list">
+                <span class="interest-pill">Fútbol</span>
+                <span class="interest-pill">Videojuegos</span>
+                <span class="interest-pill">Cine</span>
+                <span class="interest-pill">Música</span>
+                <span class="interest-pill">Guitarra</span>
+                <span class="interest-pill">Cultura digital</span>
+                <span class="interest-pill">Tendencias visuales</span>
+                <span class="interest-pill">Narrativa</span>
+              </div>
+            </article>
+
+            <article class="panel reveal">
+              <h3>Objetivo profesional</h3>
+              <p>
+                En el futuro quiero seguir creciendo en el campo del diseño interactivo, participar en proyectos
+                innovadores y construir experiencias digitales que tengan impacto visual, comunicacional y emocional.
+              </p>
+            </article>
+          </div>
         </div>
-    </section>
+      </section>
 
-    <section id="redes-sociales">
-        <h2>Redes Sociales</h2>
-        <a href="https://wa.me/0961368356" target="_blank">
-            <img src="whatsapp_icon.png" alt="WhatsApp">
-        </a>
-        <span>0961368356</span>
-        <a href="https://instagram.com/emilianomirandaaa" target="_blank">
-            <img src="instagram_icon.png" alt="Instagram">
-        </a>
-        <span>@emilianomirandaaa</span>
-    </section>
+      <section id="proyectos">
+        <div class="container">
+          <div class="section-title reveal">
+            <div>
+              <div class="eyebrow">Portfolio</div>
+              <h2>Mis proyectos</h2>
+            </div>
+            <p>
+              Estas son tres áreas que representan mi proceso creativo. Cada una combina exploración visual,
+              desarrollo técnico y sensibilidad estética.
+            </p>
+          </div>
 
-    <section id="empecemos">
-        <h2>Empecemos</h2>
-        <form>
-            <input type="text" placeholder="Tu nombre" required>
-            <input type="email" placeholder="Tu correo electrónico" required>
-            <textarea placeholder="Tu mensaje" rows="5" required></textarea>
-            <button type="submit">Enviar</button>
-        </form>
-    </section>
+          <div class="projects-toolbar reveal">
+            <div class="filters">
+              <button class="filter-btn active" data-filter="all">Todos</button>
+              <button class="filter-btn" data-filter="design">Diseño</button>
+              <button class="filter-btn" data-filter="drawing">Dibujo</button>
+              <button class="filter-btn" data-filter="photo">Fotografía</button>
+            </div>
+            <a class="btn btn-secondary" href="#contacto">Trabajemos juntos</a>
+          </div>
+
+          <div class="projects-grid">
+            <article class="project-card reveal" data-category="design">
+              <div class="project-image">
+                <img src="https://images.unsplash.com/photo-1522542550221-31fd19575a2d?auto=format&fit=crop&w=1200&q=80" alt="Proyecto de diseño gráfico y edición digital" />
+                <div class="project-overlay"></div>
+              </div>
+              <div class="project-content">
+                <span class="project-tag">Photoshop + Illustrator</span>
+                <h3>Diseño visual y composición digital</h3>
+                <p>
+                  Colección de trabajos realizados en Photoshop y Adobe Illustrator, enfocados en composición,
+                  identidad visual, manejo de color, edición gráfica e impacto estético.
+                </p>
+                <div class="project-actions">
+                  <button class="mini-btn open-project" data-project="0">Ver detalle</button>
+                  <button class="mini-btn">Explorar galería</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card reveal" data-category="drawing">
+              <div class="project-image">
+                <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=1200&q=80" alt="Portafolio de dibujos y procesos artísticos" />
+                <div class="project-overlay"></div>
+              </div>
+              <div class="project-content">
+                <span class="project-tag">Portafolio de dibujos</span>
+                <h3>Ilustración y expresión gráfica</h3>
+                <p>
+                  Serie de dibujos que reflejan observación, técnica y expresión personal. Este espacio muestra
+                  procesos manuales, estilo visual y desarrollo artístico.
+                </p>
+                <div class="project-actions">
+                  <button class="mini-btn open-project" data-project="1">Ver detalle</button>
+                  <button class="mini-btn">Proceso creativo</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card reveal" data-category="photo">
+              <div class="project-image">
+                <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=1200&q=80" alt="Proyecto fotográfico y composición visual" />
+                <div class="project-overlay"></div>
+              </div>
+              <div class="project-content">
+                <span class="project-tag">Fotografía</span>
+                <h3>Mirada visual y captura de momentos</h3>
+                <p>
+                  Muestra de trabajos de fotografía enfocados en encuadre, luz, atmósfera y narrativa visual,
+                  con una perspectiva personal sobre espacios, personas y detalles.
+                </p>
+                <div class="project-actions">
+                  <button class="mini-btn open-project" data-project="2">Ver detalle</button>
+                  <button class="mini-btn">Ver colección</button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="gallery reveal">
+            <figure>
+              <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=900&q=80" alt="Proceso creativo colaborativo" />
+              <figcaption>Dirección visual y conceptualización de ideas.</figcaption>
+            </figure>
+            <figure>
+              <img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=900&q=80" alt="Espacio de diseño digital" />
+              <figcaption>Diseño digital enfocado en impacto visual y claridad.</figcaption>
+            </figure>
+            <figure>
+              <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80" alt="Herramientas creativas y tecnológicas" />
+              <figcaption>Tecnología y creatividad como parte del mismo proceso.</figcaption>
+            </figure>
+            <figure>
+              <img src="https://images.unsplash.com/photo-1510915228340-29c85a43dcfe?auto=format&fit=crop&w=900&q=80" alt="Fotografía artística y composición" />
+              <figcaption>Exploración visual desde la fotografía y la observación.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="habilidades">
+        <div class="container">
+          <div class="section-title reveal">
+            <div>
+              <div class="eyebrow">Skills</div>
+              <h2>Habilidades y fortalezas</h2>
+            </div>
+            <p>
+              Mi formación y experiencias me han permitido construir una base creativa, técnica y humana para
+              desenvolverme en proyectos colaborativos y visuales.
+            </p>
+          </div>
+
+          <div class="skills-grid">
+            <article class="panel reveal">
+              <h3>Habilidades principales</h3>
+              <div class="skill-track">
+                <div class="skill-row">
+                  <div><span>Diseño visual</span><span>92%</span></div>
+                  <div class="skill-bar"><div class="skill-fill" data-width="92%"></div></div>
+                </div>
+                <div class="skill-row">
+                  <div><span>Creatividad conceptual</span><span>89%</span></div>
+                  <div class="skill-bar"><div class="skill-fill" data-width="89%"></div></div>
+                </div>
+                <div class="skill-row">
+                  <div><span>Fotografía</span><span>84%</span></div>
+                  <div class="skill-bar"><div class="skill-fill" data-width="84%"></div></div>
+                </div>
+                <div class="skill-row">
+                  <div><span>Ilustración</span><span>87%</span></div>
+                  <div class="skill-bar"><div class="skill-fill" data-width="87%"></div></div>
+                </div>
+                <div class="skill-row">
+                  <div><span>Comunicación visual</span><span>90%</span></div>
+                  <div class="skill-bar"><div class="skill-fill" data-width="90%"></div></div>
+                </div>
+              </div>
+            </article>
+
+            <article class="panel reveal">
+              <h3>Otras habilidades</h3>
+              <div class="skills-list">
+                <span class="skill-pill">Inglés avanzado</span>
+                <span class="skill-pill">Buen manejo de computadoras</span>
+                <span class="skill-pill">Trabajo en equipo</span>
+                <span class="skill-pill">Organización</span>
+                <span class="skill-pill">Atención al cliente</span>
+                <span class="skill-pill">Adaptabilidad</span>
+                <span class="skill-pill">Producción creativa</span>
+                <span class="skill-pill">Cultura digital</span>
+              </div>
+              <p style="margin-top: 18px;">
+                También he desarrollado disciplina, constancia y enfoque a través del deporte, la música y mi
+                experiencia en diferentes ambientes de trabajo.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="contacto">
+        <div class="container">
+          <div class="section-title reveal">
+            <div>
+              <div class="eyebrow">Contacto</div>
+              <h2>Conectemos</h2>
+            </div>
+            <p>
+              Estoy interesado en seguir creciendo, colaborar en proyectos y crear experiencias digitales con identidad.
+            </p>
+          </div>
+
+          <div class="contact-grid">
+            <article class="panel reveal">
+              <div class="contact-card">
+                <div class="contact-item">
+                  <strong>Nombre</strong>
+                  <span>Emiliano Miranda Morrone</span>
+                </div>
+                <div class="contact-item">
+                  <strong>Email</strong>
+                  <a href="mailto:13emilianom2006@gmail.com">13emilianom2006@gmail.com</a>
+                </div>
+                <div class="contact-item">
+                  <strong>Ubicación</strong>
+                  <span>Quito, Ecuador</span>
+                </div>
+                <div class="contact-item">
+                  <strong>Universidad</strong>
+                  <span>Universidad San Francisco de Quito</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="panel reveal">
+              <h3>Mensaje final</h3>
+              <p>
+                Mi enfoque combina sensibilidad estética, curiosidad por la tecnología y ganas de crear proyectos que
+                comuniquen algo auténtico. Este portafolio es una muestra de mi identidad visual y de hacia dónde quiero crecer.
+              </p>
+              <div class="hero-actions" style="margin-top: 18px; margin-bottom: 0;">
+                <a class="btn btn-primary" href="mailto:13emilianom2006@gmail.com">Enviar email</a>
+                <a class="btn btn-secondary" href="#inicio">Volver al inicio</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="container">
+      <div style="display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; border-top:1px solid var(--line); padding-top:22px;">
+        <span>© 2026 Emiliano Miranda Morrone</span>
+        <span>Portafolio personal · Diseño, narrativa e interacción</span>
+      </div>
+    </footer>
+  </div>
+
+  <div class="modal" id="projectModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="close-modal" id="closeModal" aria-label="Cerrar modal">✕</button>
+      <div class="modal-grid">
+        <div class="modal-image">
+          <img id="modalImage" src="" alt="Vista del proyecto" />
+        </div>
+        <div class="modal-body">
+          <span class="project-tag" id="modalTag"></span>
+          <h3 id="modalTitle"></h3>
+          <p id="modalDescription"></p>
+          <div class="pill-list" id="modalPills"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const glow = document.getElementById('cursorGlow');
+    window.addEventListener('mousemove', (e) => {
+      glow.style.left = `${e.clientX}px`;
+      glow.style.top = `${e.clientY}px`;
+    });
+
+    const counters = document.querySelectorAll('[data-count]');
+    const animateCounter = (el) => {
+      const target = Number(el.dataset.count);
+      const duration = 1200;
+      const start = performance.now();
+      const step = (now) => {
+        const progress = Math.min((now - start) / duration, 1);
+        el.textContent = Math.floor(progress * target).toLocaleString();
+        if (progress < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          if (entry.target.querySelector('[data-count]')) {
+            entry.target.querySelectorAll('[data-count]').forEach(animateCounter);
+          }
+          if (entry.target.querySelector('.skill-fill')) {
+            entry.target.querySelectorAll('.skill-fill').forEach(bar => {
+              bar.style.width = bar.dataset.width;
+            });
+          }
+        }
+      });
+    }, { threshold: 0.2 });
+
+    reveals.forEach(item => observer.observe(item));
+
+    const navLinks = document.querySelectorAll('#navLinks a');
+    const sections = [...document.querySelectorAll('main section')];
+    window.addEventListener('scroll', () => {
+      const scrollY = window.scrollY + 160;
+      sections.forEach(section => {
+        if (scrollY >= section.offsetTop && scrollY < section.offsetTop + section.offsetHeight) {
+          navLinks.forEach(link => link.classList.remove('active'));
+          const active = document.querySelector(`#navLinks a[href="#${section.id}"]`);
+          if (active) active.classList.add('active');
+        }
+      });
+    });
+
+    document.getElementById('scrollTopBtn').addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+    filterButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        filterButtons.forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
+        const filter = button.dataset.filter;
+        projectCards.forEach(card => {
+          const match = filter === 'all' || card.dataset.category === filter;
+          card.classList.toggle('hidden', !match);
+        });
+      });
+    });
+
+    const projectData = [
+      {
+        tag: 'Photoshop + Illustrator',
+        title: 'Diseño visual y composición digital',
+        description: 'Proyecto orientado a mostrar piezas gráficas desarrolladas con Adobe Photoshop y Adobe Illustrator. Incluye experimentación visual, edición digital, composición, branding y exploración de estilo para comunicar ideas de forma impactante y clara.',
+        image: 'https://images.unsplash.com/photo-1522542550221-31fd19575a2d?auto=format&fit=crop&w=1200&q=80',
+        pills: ['Composición', 'Adobe Suite', 'Identidad visual', 'Color', 'Dirección de arte']
+      },
+      {
+        tag: 'Portafolio de dibujos',
+        title: 'Ilustración y expresión gráfica',
+        description: 'Espacio dedicado a dibujos y exploraciones artísticas donde se observa técnica, sensibilidad visual y evolución en el trazo. Esta sección representa una parte más personal del proceso creativo y del desarrollo de estilo propio.',
+        image: 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=1200&q=80',
+        pills: ['Sketchbook', 'Observación', 'Expresión', 'Técnica', 'Proceso artístico']
+      },
+      {
+        tag: 'Fotografía',
+        title: 'Mirada visual y captura de momentos',
+        description: 'Colección de fotografía centrada en composición, luz, encuadre y narrativa visual. La intención es capturar atmósferas, detalles y emociones desde una perspectiva estética y sensible.',
+        image: 'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=1200&q=80',
+        pills: ['Encuadre', 'Narrativa visual', 'Luz', 'Atmósfera', 'Composición']
+      }
+    ];
+
+    const modal = document.getElementById('projectModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDescription = document.getElementById('modalDescription');
+    const modalTag = document.getElementById('modalTag');
+    const modalImage = document.getElementById('modalImage');
+    const modalPills = document.getElementById('modalPills');
+    const closeModal = document.getElementById('closeModal');
+
+    document.querySelectorAll('.open-project').forEach(button => {
+      button.addEventListener('click', () => {
+        const project = projectData[button.dataset.project];
+        modalTitle.textContent = project.title;
+        modalDescription.textContent = project.description;
+        modalTag.textContent = project.tag;
+        modalImage.src = project.image;
+        modalImage.alt = project.title;
+        modalPills.innerHTML = project.pills.map(pill => `<span class="pill">${pill}</span>`).join('');
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+      });
+    });
+
+    const hideModal = () => {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+    };
+
+    closeModal.addEventListener('click', hideModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) hideModal();
+    });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') hideModal();
+    });
+  </script>
 </body>
 </html>
